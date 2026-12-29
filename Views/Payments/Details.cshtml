@@ -1,0 +1,28 @@
+@model Payment
+@{
+    ViewData["Title"] = "Payment details";
+}
+<div class="card p-4 col-lg-8 mx-auto">
+    <h1 class="h4 mb-3">Payment details</h1>
+    <dl class="row">
+        <dt class="col-sm-4">Student</dt>
+        <dd class="col-sm-8">@Model.Student?.Name</dd>
+        <dt class="col-sm-4">Course</dt>
+        <dd class="col-sm-8">@Model.Course?.CourseName</dd>
+        <dt class="col-sm-4">Amount</dt>
+        <dd class="col-sm-8">@Model.Amount.ToString("N2")</dd>
+        <dt class="col-sm-4">Payment date</dt>
+        <dd class="col-sm-8">@Model.PaymentDate?.ToString("dd MMM yyyy")</dd>
+        <dt class="col-sm-4">Method</dt>
+        <dd class="col-sm-8">@Model.PaymentMethod</dd>
+        <dt class="col-sm-4">Status</dt>
+        <dd class="col-sm-8">@Model.Status</dd>
+    </dl>
+    <div>
+        @if (User.IsInRole("Admin") || User.IsInRole("Staff"))
+        {
+            <a asp-action="Edit" asp-route-id="@Model.PaymentId" class="btn btn-primary">Edit</a>
+        }
+        <a asp-action="Index" class="btn btn-link">Back to list</a>
+    </div>
+</div>

@@ -1,0 +1,71 @@
+@model Payment
+@{
+    ViewData["Title"] = "Edit payment";
+}
+<div class="card p-4 col-lg-9 mx-auto">
+    <h1 class="h4 mb-3">Edit payment</h1>
+    <form asp-action="Edit" asp-route-id="@Model.PaymentId" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="PaymentId" />
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="StudentId" class="form-label"></label>
+                <select asp-for="StudentId" asp-items="(IEnumerable<SelectListItem>)ViewBag.Students" class="form-select">
+                    <option value="0">Select a student</option>
+                </select>
+                <span asp-validation-for="StudentId" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="CourseId" class="form-label"></label>
+                <select asp-for="CourseId" class="form-select">
+                    <option value="0">Select a course</option>
+                    @foreach (var c in (List<Course>)ViewBag.Courses)
+                    {
+                        <option value="@c.CourseId" data-fee="@c.Fee" selected="@(c.CourseId == Model.CourseId)">@c.CourseName</option>
+                    }
+                </select>
+                <span asp-validation-for="CourseId" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="Amount" class="form-label"></label>
+                <input asp-for="Amount" class="form-control" type="number" step="0.01" />
+                <span asp-validation-for="Amount" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="PaymentDate" class="form-label"></label>
+                <input asp-for="PaymentDate" class="form-control" />
+                <span asp-validation-for="PaymentDate" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="PaymentMethod" class="form-label"></label>
+                <select asp-for="PaymentMethod" class="form-select">
+                    @foreach (var v in new[] { "Cash", "Card", "Bank Transfer", Model.PaymentMethod }.Where(x => !string.IsNullOrEmpty(x)).Distinct())
+                    {
+                        <option value="@v" selected="@(v == Model.PaymentMethod)">@v</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="Status" class="form-label"></label>
+                <select asp-for="Status" class="form-select">
+                    @foreach (var v in new[] { "Paid", "Pending", "Cancelled", Model.Status }.Where(x => !string.IsNullOrEmpty(x)).Distinct())
+                    {
+                        <option value="@v" selected="@(v == Model.Status)">@v</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a asp-action="Index" class="btn btn-link">Cancel</a>
+    </form>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Fill the amount with the course fee when a course is picked.
+        $('#CourseId').on('change', function () {
+            const fee = $(this).find(':selected').data('fee');
+            if (fee !== undefined) $('#Amount').val(fee);
+        });
+    </script>
+}

@@ -1,0 +1,71 @@
+﻿@inject University_Management.Data.AppDbContext Db
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - University</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <nav class="navbar navbar-expand-lg navbar-dark app-nav mb-4">
+            <div class="container">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">University</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav me-auto">
+                        @{
+                            var links = new List<string> { "Students", "Teachers", "Courses", "Departments", "Payments" };
+                            if (User.IsInRole("Admin")) { links.Add("Users"); links.Add("Roles"); }
+                            var current = ViewContext.RouteData.Values["controller"]?.ToString();
+                        }
+                        @foreach (var link in links)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @(current == link ? "active" : "")" asp-controller="@link" asp-action="Index">@link</a>
+                            </li>
+                        }
+                    </ul>
+                    @{
+                        var userId = int.Parse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value);
+                        var me = await Db.Users.FindAsync(userId);
+                    }
+                    <span class="navbar-text me-3 d-flex align-items-center gap-2">
+                        @if (!string.IsNullOrEmpty(me?.Image))
+                        {
+                            <img src="~/uploads/users/@me.Image" class="avatar" alt="" />
+                        }
+                        else
+                        {
+                            <span class="avatar d-inline-flex align-items-center justify-content-center text-dark fw-bold">@User.Identity.Name![..1].ToUpper()</span>
+                        }
+                        @User.Identity.Name
+                    </span>
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        <button type="submit" class="btn btn-outline-light btn-sm">Log out</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+    }
+    <main class="container pb-5">
+        @if (TempData["Success"] is string ok)
+        {
+            <div class="alert alert-success">@ok</div>
+        }
+        @if (TempData["Error"] is string error)
+        {
+            <div class="alert alert-danger">@error</div>
+        }
+        @RenderBody()
+    </main>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

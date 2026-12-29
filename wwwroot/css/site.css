@@ -1,0 +1,30 @@
+body {
+    background: #ffffff;
+}
+
+.app-nav {
+    background: #2c2db8;
+}
+
+.card {
+    border: 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .1);
+}
+
+.stat {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #17365d;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #dde3ec;
+}
+
+.table td {
+    vertical-align: middle;
+}

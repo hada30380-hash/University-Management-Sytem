@@ -1,0 +1,39 @@
+﻿@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<h1 class="h3 mb-3">Dashboard</h1>
+<div class="row g-3 mb-4">
+    @foreach (var (label, value) in new[] {
+        ("Students", Model.Students.ToString("N0")), ("Teachers", Model.Teachers.ToString("N0")),
+        ("Courses", Model.Courses.ToString("N0")), ("Departments", Model.Departments.ToString("N0")),
+        ("Total paid", Model.TotalPaid.ToString("N2")) })
+    {
+        <div class="col-6 col-lg">
+            <div class="card p-3 h-100">
+                <div class="text-muted">@label</div>
+                <div class="stat">@value</div>
+            </div>
+        </div>
+    }
+</div>
+<div class="card p-3">
+    <h2 class="h5">Recent payments</h2>
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead><tr><th>Date</th><th>Student</th><th>Course</th><th>Amount</th><th>Status</th></tr></thead>
+            <tbody>
+                @foreach (var p in Model.RecentPayments)
+                {
+                    <tr>
+                        <td>@p.PaymentDate?.ToString("dd MMM yyyy")</td>
+                        <td>@p.Student?.Name</td>
+                        <td>@p.Course?.CourseName</td>
+                        <td>@p.Amount.ToString("N2")</td>
+                        <td>@p.Status</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

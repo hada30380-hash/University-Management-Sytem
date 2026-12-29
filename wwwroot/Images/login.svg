@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 520" preserveAspectRatio="xMidYMid slice">
+	<style>
+		.sun   { animation: pulse 3s ease-in-out infinite; transform-origin: 400px 90px; }
+		.cloud { animation: drift 16s linear infinite; }
+		.slow  { animation-duration: 24s; animation-delay: -10s; }
+		.flag  { animation: wave 1.2s ease-in-out infinite alternate; transform-origin: 250px 122px; }
+		.door  { animation: glow 2s ease-in-out infinite alternate; }
+		.title { animation: float 3s ease-in-out infinite; }
+		@keyframes pulse { 50% { transform: scale(1.15); } }
+		@keyframes drift { from { transform: translateX(-160px); } to { transform: translateX(560px); } }
+		@keyframes wave  { from { transform: skewY(-7deg); } to { transform: skewY(7deg); } }
+		@keyframes glow  { from { opacity: .55; } to { opacity: 1; } }
+		@keyframes float { 50% { transform: translateY(-8px); } }
+	</style>
+
+	<rect width="500" height="520" fill="#17365d"/>
+	<circle class="sun" cx="400" cy="90" r="42" fill="#f4c95d"/>
+
+	<g fill="#ffffff" opacity=".35">
+		<g class="cloud">
+			<ellipse cx="60" cy="125" rx="48" ry="17"/>
+			<circle cx="48" cy="112" r="18"/>
+			<circle cx="74" cy="110" r="22"/>
+		</g>
+		<g class="cloud slow">
+			<ellipse cx="60" cy="200" rx="40" ry="13"/>
+			<circle cx="50" cy="190" r="14"/>
+			<circle cx="72" cy="188" r="17"/>
+		</g>
+	</g>
+
+	<ellipse cx="250" cy="520" rx="400" ry="120" fill="#2e6b4f"/>
+
+	<rect x="248" y="96" width="4" height="46" fill="#e8edf5"/>
+	<path class="flag" d="M252 98 h40 v24 h-40 z" fill="#e5645a"/>
+
+	<g fill="#e8edf5">
+		<polygon points="110,220 250,140 390,220"/>
+		<rect x="120" y="220" width="260" height="22"/>
+		<rect x="140" y="250" width="24" height="120"/>
+		<rect x="194" y="250" width="24" height="120"/>
+		<rect x="282" y="250" width="24" height="120"/>
+		<rect x="336" y="250" width="24" height="120"/>
+		<rect x="115" y="370" width="270" height="18"/>
+		<rect x="100" y="388" width="300" height="18"/>
+	</g>
+	<rect class="door" x="232" y="300" width="36" height="70" rx="18" fill="#f4c95d"/>
+	<circle cx="250" cy="190" r="14" fill="#17365d"/>
+	<text class="title" x="250" y="68" text-anchor="middle" font-family="Segoe UI, Arial" font-size="30" font-weight="600" fill="#ffffff">University</text>
+</svg>
